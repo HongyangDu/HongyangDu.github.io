@@ -1,20 +1,30 @@
 ---
 layout: archive
 permalink: /blog/
-title: "Blog posts"
+title: "Blog"
 author_profile: true
+page_class: blog-page
 redirect_from:
   - /wordpress/blog-posts/
 ---
 
+{% comment %}
+  One card per post: a 3x3 photo grid + the title.
+  The 9 thumbnails come from _data/blog_thumbs.yml, built by scripts/make_blog_thumbs.py.
+  After adding or editing a post, run:  python scripts/make_blog_thumbs.py
+{% endcomment %}
+
 {% include base_path %}
-{% capture written_year %}'None'{% endcapture %}
 {% assign sorted_posts = site.blog | sort: "date" | reverse %}
-{% for post in sorted_posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single2.html %}
-{% endfor %}
+
+<div class="post-grid">
+  {% for post in sorted_posts %}
+    {% assign tiles = site.data.blog_thumbs[post.url] %}
+    <a class="post-card" href="{{ base_path }}{{ post.url }}">
+      <div class="post-card__media{% unless tiles %} post-card__media--empty{% endunless %}">
+        {% for t in tiles %}<img src="{{ base_path }}{{ t }}" alt="" loading="lazy" decoding="async">{% endfor %}
+      </div>
+      <div class="post-card__title">{{ post.title }}</div>
+    </a>
+  {% endfor %}
+</div>

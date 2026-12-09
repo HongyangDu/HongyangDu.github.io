@@ -1,0 +1,161 @@
+{% comment %}
+  Blog post ("Moments of Y20xx") gallery, included by _layouts/single.html for the blog collection.
+
+  Posts stay written as before: photos, a caption line "Place (YYYY/MM, note)", then --- .
+  The script below turns each of those paragraphs into a trip block (month badge, place, note)
+  with justified photo rows, and opens a full-screen viewer on click.
+  Photo sizes and medium copies come from _data/blog_photos.yml (scripts/make_blog_thumbs.py);
+  a photo missing from that file still works, using the original.
+  If the script does not run, the page simply shows the plain post.
+
+  NOTE: the compress layout joins this script onto one line: use block comments only, end
+  every statement with a semicolon.
+{% endcomment %}
+{% include base_path %}
+{% assign years = site.blog | sort: "date" %}
+{% assign idx = -1 %}
+{% for p in years %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = idx | minus: 1 %}
+{% assign next_i = idx | plus: 1 %}
+
+<nav class="year-nav" aria-label="Other years">
+  {% if idx > 0 %}{% assign prev_post = years[prev_i] %}<a class="year-nav__prev" href="{{ base_path }}{{ prev_post.url }}">← {{ prev_post.title }}</a>{% else %}<span></span>{% endif %}
+  {% if idx >= 0 and next_i < years.size %}{% assign next_post = years[next_i] %}<a class="year-nav__next" href="{{ base_path }}{{ next_post.url }}">{{ next_post.title }} →</a>{% endif %}
+</nav>
+
+<script>
+(function () {
+  var BASE = {{ base_path | jsonify }};
+  var PHOTOS = {{ site.data.blog_photos[page.url] | jsonify }} || [];
+  var info = {};
+  for (var n = 0; n < PHOTOS.length; n++) info[PHOTOS[n].src] = PHOTOS[n];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function build() {
+    var content = document.querySelector('.post-layout .page__content');
+    if (!content) return;
+    var paras = [].slice.call(content.children).filter(function (p) {
+      return p.tagName === 'P' && p.querySelector('img');
+    });
+    if (!paras.length) return;
+
+    var all = [];
+    var places = 0;
+    paras.forEach(function (p) {
+      var imgs = [].slice.call(p.querySelectorAll('img'));
+      imgs.forEach(function (i) { i.remove(); });
+      var text = p.textContent.replace(/\s+/g, ' ').trim();
+      /* "Place (2025/08, note)" -> place / month / note */
+      var m = text.match(/^(.*?)[\s,]*\((\d{4}\/\d{1,2})[\s,]*(.*?)\)\s*$/);
+      var place = m ? m[1] : text;
+      var date = m ? m[2] : '';
+      var note = m ? m[3] : '';
+
+      var trip = el('section', 'trip');
+      if (place || date) {
+        var head = el('div', 'trip__head');
+        if (date) head.appendChild(el('span', 'trip__date', date));
+        if (place) head.appendChild(el('span', 'trip__place', place));
+        if (note) head.appendChild(el('span', 'trip__note', note));
+        trip.appendChild(head);
+        places++;
+      }
+      var row = el('div', 'trip__photos');
+      imgs.forEach(function (img) {
+        var src = img.getAttribute('src');
+        var d = info[src];
+        var full = src.indexOf('://') > -1 ? src : BASE + src;
+        var shown = d ? BASE + d.md : full;
+        var k = all.length;
+        all.push({ full: full, shown: shown, place: place, date: date });
+
+        var b = el('button', 'trip__photo');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Open photo' + (place ? ': ' + place : ''));
+        var im = el('img');
+        im.src = shown;
+        im.alt = place;
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        function ratio(r) { b.style.setProperty('--r', r.toFixed(3)); }
+        if (d) ratio(d.w / d.h);
+        else im.addEventListener('load', function () { ratio(im.naturalWidth / im.naturalHeight); });
+        b.appendChild(im);
+        b.addEventListener('click', function () { open(k); });
+        row.appendChild(b);
+      });
+      trip.appendChild(row);
+      p.replaceWith(trip);
+    });
+    content.classList.add('is-gallery');
+
+    var header = document.querySelector('.post-layout .page__inner-wrap > header');
+    if (header) header.appendChild(el('p', 'trip-sub', places + ' places · ' + all.length + ' photos'));
+
+    /* ---------- viewer ---------- */
+    var lb = el('div', 'lb');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    var lbImg = el('img', 'lb__img');
+    var cap = el('div', 'lb__cap');
+    var prev = el('button', 'lb__btn lb__prev', '‹');
+    var next = el('button', 'lb__btn lb__next', '›');
+    var close = el('button', 'lb__btn lb__close', '✕');
+    prev.setAttribute('aria-label', 'Previous photo');
+    next.setAttribute('aria-label', 'Next photo');
+    close.setAttribute('aria-label', 'Close');
+    [lbImg, cap, prev, next, close].forEach(function (x) { lb.appendChild(x); });
+    document.body.appendChild(lb);
+
+    var cur = 0;
+    function open(k) {
+      cur = (k + all.length) % all.length;
+      var e = all[cur];
+      var want = cur;
+      lbImg.src = e.shown;
+      var hi = new Image();
+      hi.onload = function () { if (cur === want) lbImg.src = e.full; };
+      hi.src = e.full;
+      cap.textContent = e.place;
+      var meta = el('span', 'lb__meta', (e.date ? e.date + '   ' : '') + (cur + 1) + ' / ' + all.length);
+      cap.appendChild(meta);
+      if (!lb.classList.contains('is-open')) {
+        lb.classList.add('is-open');
+        document.documentElement.classList.add('lb-lock');
+      }
+    }
+    function shut() {
+      lb.classList.remove('is-open');
+      document.documentElement.classList.remove('lb-lock');
+    }
+    prev.addEventListener('click', function (e) { e.stopPropagation(); open(cur - 1); });
+    next.addEventListener('click', function (e) { e.stopPropagation(); open(cur + 1); });
+    close.addEventListener('click', shut);
+    lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowLeft') open(cur - 1);
+      else if (e.key === 'ArrowRight') open(cur + 1);
+    });
+    /* swipe on phones */
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) open(cur + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+</script>
