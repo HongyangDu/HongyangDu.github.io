@@ -208,6 +208,17 @@
   project: "infra_llm_network"  
 
 
+
+- title: "NetSpatial: Expert-Guided Traffic Generation from Urban Context for Pre-Deployment Planning"
+  authors: "Shiyuan Zhang, Jiale Du, Yuanwei Liu, Kaibin Huang, Hongyang Du*"
+  venue: "INFOCOM 2027"
+  arxiv: "https://arxiv.org/abs/2603.13839"
+  pdf: "https://arxiv.org/pdf/2603.13839"
+  image: "./images/nets.png"
+  summary: "A unified system for cellular planning and operation through spatially conditional traffic generation."
+  category: "AI for Network"
+  project: "env_spatial_urban"
+
 - title: "SpatialCast: Reading the 3D World via Cast Shadows"
   authors: "Enhan Li, Jinghao Zhou, Jiaze Zhang, Hongyang Du*"
   venue: "Submitted"
@@ -258,16 +269,6 @@
   code: "https://github.com/NICE-HKU/MIDiff"
   image: "./images/MIDiff.png"
   summary: "A diffusion-based framework operating in an imaging space defined by Cross-Gramian Angular Sum Field."
-  category: "AI for Network"
-  project: "env_spatial_urban"
-
-- title: "NetSpatial: Spatially Conditional Traffic Generation for Cellular Planning and Operations"
-  authors: "Shiyuan Zhang, Jiale Du, Yuanwei Liu, Kaibin Huang, Hongyang Du*"
-  venue: "Submitted"
-  arxiv: "https://arxiv.org/abs/2603.13839"
-  pdf: "https://arxiv.org/pdf/2603.13839"
-  image: "./images/nets.png"
-  summary: "A unified system for cellular planning and operation through spatially conditional traffic generation."
   category: "AI for Network"
   project: "env_spatial_urban"
   

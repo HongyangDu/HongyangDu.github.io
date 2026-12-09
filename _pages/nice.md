@@ -70,7 +70,7 @@ At the NICE Lab, we envision a future where AI and networks converge to create i
       <img src='/images/Members/enhan.jpg' width="150">
     </td>
     <td>
-      <strong>Enhan Li</strong> (Email: lienhan_eee AT connect.hku.hk)<br>
+      <strong><a href="https://janene-li.github.io/">Enhan Li</a></strong> (Email: lienhan_eee AT connect.hku.hk)<br>
       Starting 2025<br>
       Research interests: Networking system<br>
       Prior Degree: M.S., University of Chinese Academy of Sciences
