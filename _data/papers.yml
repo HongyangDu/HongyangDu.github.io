@@ -97,7 +97,19 @@
   project: "exec_reliable_agent"  
   
   
-  
+ 
+ 
+ - title: "NebulaSD: Many-for-Many Speculative Decoding"
+  authors: "Junhao He, Hongyang Du*"
+  venue: "ICLR 2027"
+  arxiv: "https://arxiv.org/abs/2609.29364"
+  pdf: "https://arxiv.org/pdf/2609.29364"
+  code: "https://github.com/NICE-HKU/NebulaSD"
+  image: "./images/m4n.png"
+  summary: "A many-for-many speculative decoding system that independently schedules draft and target workers for efficient resource sharing and scalable LLM serving."
+  category: "Network for AI"
+  badge: "NEW"
+  project: "infra_llm_network"
 
 - title: "WiSI: Wireless-in-the-Loop Self-Improvement"
   authors: "Zongxi Liu, Hongyang Du*"
@@ -107,18 +119,6 @@
   code: "https://github.com/NICE-HKU/WiSI"
   image: "./images/wrsi.png"
   summary: "A wireless-in-the-loop self-improvement framework that integrates spatiotemporal wireless channels, edge-assisted perception, and LLM-driven program improvement."
-  category: "Network for AI"
-  badge: "NEW"
-  project: "infra_llm_network"
-  
-- title: "NebulaSD: Many-for-Many Speculative Decoding"
-  authors: "Junhao He, Hongyang Du*"
-  venue: "Preprint"
-  arxiv: "https://arxiv.org/abs/2609.29364"
-  pdf: "https://arxiv.org/pdf/2609.29364"
-  code: "https://github.com/NICE-HKU/NebulaSD"
-  image: "./images/m4n.png"
-  summary: "A many-for-many speculative decoding system that independently schedules draft and target workers for efficient resource sharing and scalable LLM serving."
   category: "Network for AI"
   badge: "NEW"
   project: "infra_llm_network"
