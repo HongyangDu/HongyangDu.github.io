@@ -185,7 +185,8 @@ At the NICE Lab, we envision a future where AI and networks converge to create i
       Prior Degree: M.S., Tsinghua University
     <div class="research-box">
         <strong>Highlights:</strong><br>
-    🌐 2026: <a href="https://arxiv.org/pdf/2603.13839">NetSpatial</a>
+    🌐 2026: <a href="https://arxiv.org/pdf/2603.13839">NetSpace-Bench</a>
+	🌐 2026: <a href="https://arxiv.org/pdf/2603.13839">NetSpatial</a>
     🌐 2026: <a href="https://arxiv.org/pdf/2601.06867">U-MASK</a>
         🌐 2025: <a href="https://arxiv.org/abs/2507.17795">LSDM</a><br>
       </div>
